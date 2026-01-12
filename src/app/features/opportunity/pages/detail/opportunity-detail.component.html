@@ -1,0 +1,33 @@
+<section *ngIf="!loading && opportunity" class="detail">
+  <header>
+    <p class="company">{{ opportunity.companyName }}</p>
+    <h2 class="title">{{ opportunity.title }}</h2>
+  </header>
+
+  <div class="meta">
+    <span class="pill">{{ opportunity.engagement }}</span>
+    <span class="pill">{{ opportunity.workMode }}</span>
+    <span class="pill" *ngIf="opportunity.location">{{ opportunity.location }}</span>
+    <span class="pill status" [attr.data-status]="opportunity.status">{{
+      opportunity.status
+    }}</span>
+  </div>
+
+  <p class="description">{{ opportunity.description }}</p>
+
+  <div class="skills" *ngIf="opportunity.skills?.length">
+    <span *ngFor="let skill of opportunity.skills" class="chip">{{ skill }}</span>
+  </div>
+
+  <section class="apply">
+    <h3>Inscreva-se</h3>
+    <textarea
+      [(ngModel)]="applyMessage"
+      placeholder="Mensagem para a empresa (opcional)"
+      rows="4"
+    ></textarea>
+    <app-ui-button variant="primary" (click)="apply()">Enviar candidatura</app-ui-button>
+  </section>
+</section>
+
+<p *ngIf="loading">Carregando...</p>

@@ -1,0 +1,24 @@
+<section class="header">
+  <div>
+    <p class="kicker">Minhas oportunidades</p>
+    <h2>Vagas criadas</h2>
+  </div>
+  <a class="link" routerLink="/users/create">Criar (placeholder)</a>
+</section>
+
+<ul class="list" *ngIf="opportunities().length; else empty">
+  <li *ngFor="let item of opportunities()">
+    <div>
+      <p class="company">{{ item.companyName }}</p>
+      <h3>{{ item.title }}</h3>
+      <p class="muted">{{ item.workMode }} • {{ item.engagement }}</p>
+    </div>
+    <div class="actions">
+      <a [routerLink]="['/company/opportunities', item.id, 'applicants']">Ver inscritos</a>
+    </div>
+  </li>
+</ul>
+
+<ng-template #empty>
+  <p class="muted">Nenhuma oportunidade criada ainda.</p>
+</ng-template>

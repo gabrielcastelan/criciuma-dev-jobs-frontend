@@ -1,0 +1,31 @@
+<section class="hero">
+  <p class="kicker mono">Encontre sua próxima oportunidade aqui</p>
+  <input
+    class="search"
+    type="search"
+    [value]="searchTerm"
+    (input)="onSearchChange($any($event.target).value)"
+    placeholder="Busque por título, empresa ou skill..."
+  />
+</section>
+<section class="grid">
+  <article class="card" *ngFor="let item of opportunities()">
+    <header class="card-header">
+      <div>
+        <p class="company">{{ item.companyName }}</p>
+        <h3>{{ item.title }}</h3>
+      </div>
+      <a [routerLink]="['/opportunities', item.id]" class="link">Detalhes</a>
+    </header>
+    <p class="description">{{ item.description }}</p>
+    <div class="meta">
+      <span class="pill">{{ item.engagement }}</span>
+      <span class="pill">{{ item.workMode }}</span>
+      <span class="pill" *ngIf="item.location">{{ item.location }}</span>
+      <span class="pill status" [attr.data-status]="item.status">{{ item.status }}</span>
+    </div>
+    <div class="skills" *ngIf="item.skills?.length">
+      <span *ngFor="let skill of item.skills" class="chip">{{ skill }}</span>
+    </div>
+  </article>
+</section>
