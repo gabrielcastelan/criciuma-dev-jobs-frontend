@@ -29,6 +29,14 @@ export class HttpService {
     });
   }
 
+  async patch<T, B = unknown>(path: string, body: B, init?: RequestInit): Promise<T> {
+    return this.request<T>(path, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+      ...init
+    });
+  }
+
   private async request<T>(path: string, init?: RequestInit): Promise<T> {
     const response = await fetch(`${this.baseUrl}${path}`, {
       headers: this.defaultHeaders,
