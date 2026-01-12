@@ -1,1 +1,99 @@
+:host {
+  display: block;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.layout {
+  min-height: 100vh;
+  padding: 2rem clamp(1rem, 3vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand img {
+  height: 48px;
+  width: auto;
+}
+
+.header-actions {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.app-kicker {
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+h1 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.app-subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.app-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-surface);
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.nav-link.active {
+  background: color-mix(in srgb, var(--color-primary) 12%, #fff);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.app-outlet {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+  min-height: 300px;
+}
 

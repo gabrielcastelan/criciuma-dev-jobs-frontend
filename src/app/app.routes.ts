@@ -4,7 +4,12 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'users'
+    redirectTo: 'opportunities'
+  },
+  {
+    path: 'opportunities',
+    loadChildren: () =>
+      import('./features/opportunity/opportunity.routes').then((m) => m.opportunityRoutes)
   },
   {
     path: 'users',
@@ -13,6 +18,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'users'
+    redirectTo: 'opportunities'
   }
 ];
