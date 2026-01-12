@@ -1,0 +1,55 @@
+<form class="user-form" (ngSubmit)="onSubmit()" #form="ngForm">
+  <label class="field">
+    <span>Nome</span>
+    <input
+      name="name"
+      [(ngModel)]="value.name"
+      placeholder="Nome completo"
+      required
+    />
+  </label>
+
+  <label class="field">
+    <span>Email</span>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="value.email"
+      placeholder="dev@exemplo.com"
+      required
+    />
+  </label>
+
+  <label class="field">
+    <span>Status</span>
+    <select name="status" [(ngModel)]="value.status">
+      <option *ngFor="let status of statuses" [value]="status">
+        {{ status }}
+      </option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Skills (separadas por vírgula)</span>
+    <textarea
+      name="skills"
+      [(ngModel)]="skillsText"
+      placeholder="Angular, TypeScript, UI"
+    ></textarea>
+  </label>
+
+  <label class="field">
+    <span>Bio</span>
+    <textarea
+      name="bio"
+      [(ngModel)]="value.bio"
+      placeholder="Resumo curto sobre o dev"
+    ></textarea>
+  </label>
+
+  <div class="actions">
+    <button type="button" class="ghost" (click)="cancel.emit()">Cancelar</button>
+    <button type="submit" [disabled]="form.invalid">Salvar</button>
+  </div>
+</form>
+

@@ -1,0 +1,22 @@
+<div class="page-header">
+  <div>
+    <h2>Usuários</h2>
+  </div>
+  <a class="button" routerLink="/users/create">Novo usuário</a>
+</div>
+
+<ul class="user-list">
+  <li *ngFor="let user of users()">
+    <div class="user-meta">
+      <p class="name">{{ user.name }}</p>
+      <p class="email">{{ user.email }}</p>
+    </div>
+    <div class="user-info">
+      <span class="chip" [attr.data-status]="user.status">{{ user.status }}</span>
+      <span class="skills">{{ user.skills.join(', ') || 'Sem skills' }}</span>
+    </div>
+    <div class="actions">
+      <a [routerLink]="['/users', user.id, 'edit']">Editar</a>
+    </div>
+  </li>
+</ul>

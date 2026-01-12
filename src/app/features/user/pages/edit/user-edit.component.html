@@ -1,0 +1,8 @@
+<div class="page-header">
+  <h2>Editar usuário</h2>
+</div>
+<app-user-form
+  [value]="formState"
+  (save)="handleSave($event)"
+  (cancel)="handleCancel()"
+/>
