@@ -1,0 +1,24 @@
+<ng-template #content>
+  <ng-content></ng-content>
+</ng-template>
+  
+<a
+  *ngIf="link; else nativeButton"
+  class="btn"
+  [ngClass]="variantClass"
+  [routerLink]="link"
+>
+  <ng-container *ngTemplateOutlet="content"></ng-container>
+</a>
+  
+<ng-template #nativeButton>
+  <button
+    class="btn"
+    [ngClass]="variantClass"
+    [type]="type"
+    (click)="onClick($event)"
+  >
+    <ng-container *ngTemplateOutlet="content"></ng-container>
+  </button>
+</ng-template>
+  
